@@ -1,0 +1,321 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="si"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;විදුලි ඒකක මිල ගණනය (ජංගම)&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS CDN --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Custom styles for a modern look */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f3f4f6;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-gray-100 min-h-screen flex items-center justify-center p-4"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Main Container --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border-2 border-gray-200"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 class="text-3xl font-bold text-center text-gray-800 mb-6"&gt;විදුලි ඒකකයක මිල ගණනය&lt;/h1&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Input fields for total bill and units --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="space-y-6 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Total Bill Input --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label for="totalBill" class="block text-sm font-medium text-gray-700"&gt;මුළු ලයිට් බිල (රු.)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="number" id="totalBill" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200" placeholder="උදා: 2500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Total Units Input --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;label for="totalUnits" class="block text-sm font-medium text-gray-700"&gt;මුළු විදුලි ඒකක ගණන (kWh)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="number" id="totalUnits" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200" placeholder="උදා: 50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Error Message Display --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="errorMessage" class="text-red-500 text-sm font-semibold hidden text-center"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Calculate Button --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="calculateBtn" class="w-full bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 transition-all duration-200 transform hover:scale-105 active:scale-95"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ගණනය කරන්න</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Per-unit cost display and room calculations --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="unitCostSection" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="unitCostDisplay" class="text-center mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-lg font-semibold text-gray-800"&gt;ඒකකයකට වැය වන මුදල:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p id="costPerUnitOutput" class="text-2xl font-bold text-blue-600"&gt;රු.0.00&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-xl font-bold text-gray-800 mb-4 text-center"&gt;කාමර අනුව විදුලි බිල&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Room 1 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label for="room1Units" class="block text-sm font-medium text-gray-700"&gt;කාමරය 1 (ඒකක ගණන)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="room1Units" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p id="room1Cost" class="mt-1 text-sm font-medium text-gray-600"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Room 2 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label for="room2Units" class="block text-sm font-medium text-gray-700"&gt;කාමරය 2 (ඒකක ගණන)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="room2Units" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p id="room2Cost" class="mt-1 text-sm font-medium text-gray-600"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Room 3 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label for="room3Units" class="block text-sm font-medium text-gray-700"&gt;කාමරය 3 (ඒකක ගණන)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="room3Units" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p id="room3Cost" class="mt-1 text-sm font-medium text-gray-600"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Room 4 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label for="room4Units" class="block text-sm font-medium text-gray-700"&gt;කාමරය 4 (ඒකක ගණන)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="room4Units" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p id="room4Cost" class="mt-1 text-sm font-medium text-gray-600"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- New section for total room cost and remaining bill --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-8 pt-4 border-t-2 border-gray-200 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-sm font-medium text-gray-700"&gt;කාමර 4ට වැය වූ මුළු මුදල:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p id="totalRoomsCost" class="text-xl font-bold text-green-600"&gt;&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-sm font-medium text-gray-700"&gt;ඉතිරි විදුලි බිල (අනෙකුත් ස්ථාන සඳහා):&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p id="remainingBill" class="text-xl font-bold text-red-600 mb-4"&gt;&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- New section for per-person cost --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label for="numberOfPeople" class="block text-sm font-medium text-gray-700"&gt;පුද්ගලයන් ගණන&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="numberOfPeople" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200" placeholder="උදා: 4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-sm font-medium text-gray-700 mt-4"&gt;එක් අයෙකුට වැය වන මුදල (ඉතිරි බිලෙන්):&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p id="costPerPerson" class="text-xl font-bold text-purple-600"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Gemini API Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-8 pt-4 border-t-2 border-gray-200 space-y-4 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="analyzeBillBtn" class="w-full bg-teal-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-teal-700 focus:outline-none focus:ring-4 focus:ring-teal-300 transition-all duration-200 transform hover:scale-105 active:scale-95 hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>බිල්පත් විශ්ලේෂණය ✨</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="analysisMessage" class="text-sm text-gray-600 mt-2"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="geminiOutput" class="mt-4 p-4 text-left bg-gray-50 rounded-lg border border-gray-200 text-sm text-gray-800 hidden"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- JavaScript Logic --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Get references to all HTML elements</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const totalBillInput = document.getElementById('totalBill');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const totalUnitsInput = document.getElementById('totalUnits');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const calculateBtn = document.getElementById('calculateBtn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const errorMessageDiv = document.getElementById('errorMessage');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const unitCostSection = document.getElementById('unitCostSection');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const costPerUnitOutput = document.getElementById('costPerUnitOutput');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const roomInputs = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('room1Units'),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('room2Units'),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('room3Units'),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('room4Units')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const roomOutputs = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('room1Cost'),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('room2Cost'),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('room3Cost'),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('room4Cost')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const totalRoomsCostOutput = document.getElementById('totalRoomsCost');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const remainingBillOutput = document.getElementById('remainingBill');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const numberOfPeopleInput = document.getElementById('numberOfPeople');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const costPerPersonOutput = document.getElementById('costPerPerson');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Gemini API elements</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const analyzeBillBtn = document.getElementById('analyzeBillBtn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const analysisMessage = document.getElementById('analysisMessage');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const geminiOutput = document.getElementById('geminiOutput');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let calculatedCostPerUnit = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Function to display error messages in the UI</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const displayError = (message) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>errorMessageDiv.textContent = message;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>errorMessageDiv.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>unitCostSection.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Function to hide error messages and clear room costs</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const hideError = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>errorMessageDiv.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Main calculation logic</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const calculateCost = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>hideError();<span class="Apple-converted-space"> </span></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const bill = parseFloat(totalBillInput.value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const units = parseFloat(totalUnitsInput.value);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (isNaN(bill) || isNaN(units) || bill &lt; 0 || units &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>displayError("වැරදි දත්ත. නිවැරදි අගයන් ඇතුළත් කරන්න.");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculatedCostPerUnit = (bill / units);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>costPerUnitOutput.textContent = `රු.${calculatedCostPerUnit.toFixed(2)}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>unitCostSection.classList.remove('hidden');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Show the Gemini analysis button</p>
+<p class="p1"><span class="Apple-converted-space">            </span>analyzeBillBtn.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>analysisMessage.textContent = 'ඔබේ බිල්පත පිළිබඳ විශ්ලේෂණයක් ලබා ගැනීමට බොත්තම ඔබන්න.';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>geminiOutput.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>geminiOutput.textContent = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculateRoomCosts();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const calculateRoomCosts = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let totalRoomsCost = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; roomInputs.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const roomUnits = parseFloat(roomInputs[i].value);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!isNaN(roomUnits) &amp;&amp; roomUnits &gt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const roomCost = (roomUnits * calculatedCostPerUnit);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roomOutputs[i].textContent = `වැය වන මුදල: රු.${roomCost.toFixed(2)}`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>totalRoomsCost += roomCost;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>roomOutputs[i].textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>totalRoomsCostOutput.textContent = `රු.${totalRoomsCost.toFixed(2)}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalBill = parseFloat(totalBillInput.value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const remainingBill = (totalBill - totalRoomsCost);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>remainingBillOutput.textContent = `රු.${remainingBill.toFixed(2)}`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const numberOfPeople = parseFloat(numberOfPeopleInput.value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!isNaN(numberOfPeople) &amp;&amp; numberOfPeople &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const costPerPerson = (remainingBill / numberOfPeople);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>costPerPersonOutput.textContent = `රු.${costPerPerson.toFixed(2)}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>costPerPersonOutput.textContent = 'රු.0.00';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Function to call the Gemini API</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const getBillAnalysis = async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalBill = totalBillInput.value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalUnits = totalUnitsInput.value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Show loading state</p>
+<p class="p1"><span class="Apple-converted-space">            </span>analysisMessage.textContent = 'විශ්ලේෂණය කරමින්... කරුණාකර රැඳී සිටින්න.';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>analyzeBillBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>geminiOutput.classList.add('hidden');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Define the prompt for the LLM</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const userPrompt = `මෙම විදුලි බිල (රු. ${totalBill}) සහ විදුලි ඒකක (kWh ${totalUnits}) පිළිබඳ සරල විශ්ලේෂණයක් සිංහලෙන් ලබා දෙන්න. බිල අඩු කර ගැනීමට ප්‍රයෝජනවත් උපදෙස් කිහිපයක් ද ඇතුළත් කරන්න.`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const systemPrompt = "ඔබ විදුලිබල පිළිබඳ විශේෂඥයෙක් ලෙස ක්‍රියා කරයි. ඔබගේ පිළිතුර සරල සිංහල භාෂාවෙන්, කෙටි ඡේදයකින් සමන්විත විය යුතුය.";</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Construct the payload for the Gemini API call</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const payload = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>contents: [{ parts: [{ text: userPrompt }] }],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>systemInstruction: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>parts: [{ text: systemPrompt }]</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tools: [{ "google_search": {} }],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const apiKey = "";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Handle API call with exponential backoff</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const maxRetries = 3;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let retries = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>while (retries &lt; maxRetries) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const response = await fetch(apiUrl, {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>headers: { 'Content-Type': 'application/json' },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>body: JSON.stringify(payload)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (!response.ok) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (response.status === 429) { // Too Many Requests</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>const delay = Math.pow(2, retries) * 1000 + Math.random() * 1000;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>await new Promise(resolve =&gt; setTimeout(resolve, delay));</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>retries++;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>continue;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>throw new Error(`HTTP error! status: ${response.status}`);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const result = await response.json();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const candidate = result.candidates?.[0];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (candidate &amp;&amp; candidate.content?.parts?.[0]?.text) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const analysisText = candidate.content.parts[0].text;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>geminiOutput.innerHTML = analysisText.replace(/\n/g, '&lt;br&gt;'); // Displaying newlines as line breaks</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>geminiOutput.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>analysisMessage.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>analysisMessage.textContent = 'විශ්ලේෂණය ලබා ගැනීමට නොහැකි විය. නැවත උත්සාහ කරන්න.';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.error('API call failed:', error);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>analysisMessage.textContent = 'දත්ත ලබා ගැනීමේදී දෝෂයක් ඇති විය. නැවත උත්සාහ කරන්න.';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>analyzeBillBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Add event listeners</p>
+<p class="p1"><span class="Apple-converted-space">        </span>calculateBtn.addEventListener('click', calculateCost);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>analyzeBillBtn.addEventListener('click', getBillAnalysis);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>totalBillInput.addEventListener('keydown', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.key === 'Enter') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>calculateCost();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>totalUnitsInput.addEventListener('keydown', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.key === 'Enter') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>calculateCost();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>roomInputs.forEach(input =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>input.addEventListener('input', calculateRoomCosts);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>numberOfPeopleInput.addEventListener('input', calculateRoomCosts);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
